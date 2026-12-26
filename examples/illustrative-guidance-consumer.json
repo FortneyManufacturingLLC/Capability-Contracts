@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "offers": [],
+  "requests": [
+    {
+      "id": "navigation-required",
+      "capability": "SV-NAVIGATION",
+      "endpoint": "navigation-input",
+      "parameters": [],
+      "attributes": {
+        "protocol": "UART",
+        "data_fields": [
+          "position",
+          "velocity"
+        ]
+      },
+      "metrics": [
+        {
+          "name": "update_rate",
+          "minimum": 5,
+          "maximum": 10,
+          "unit": "Hz",
+          "mode": "guaranteed",
+          "conditions": "",
+          "source_ids": []
+        },
+        {
+          "name": "data_age",
+          "minimum": null,
+          "maximum": 0.1,
+          "unit": "s",
+          "mode": "guaranteed",
+          "conditions": "",
+          "source_ids": []
+        }
+      ],
+      "evidence_status": "illustrative",
+      "source_ids": [],
+      "conditions": ""
+    }
+  ],
+  "operating_profiles": [
+    {
+      "id": "guidance",
+      "label": "Guidance",
+      "offer_ids": [],
+      "request_ids": [
+        "navigation-required"
+      ],
+      "conditions": "",
+      "source_ids": [],
+      "evidence_status": "illustrative"
+    }
+  ],
+  "constraints": {
+    "exclusive_sets": [],
+    "shared_resources": []
+  }
+}

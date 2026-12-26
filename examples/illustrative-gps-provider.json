@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "offers": [
+    {
+      "id": "uart-navigation",
+      "capability": "SV-NAVIGATION",
+      "endpoint": "uart0",
+      "parameters": [],
+      "attributes": {
+        "protocol": "UART",
+        "data_fields": [
+          "position",
+          "velocity",
+          "heading"
+        ]
+      },
+      "metrics": [
+        {
+          "name": "update_rate",
+          "minimum": 1,
+          "maximum": 10,
+          "unit": "Hz",
+          "mode": "configurable",
+          "conditions": "",
+          "source_ids": []
+        },
+        {
+          "name": "data_age",
+          "minimum": 0,
+          "maximum": 80,
+          "unit": "ms",
+          "mode": "guaranteed",
+          "conditions": "",
+          "source_ids": []
+        }
+      ],
+      "evidence_status": "illustrative",
+      "source_ids": [],
+      "conditions": ""
+    },
+    {
+      "id": "i2c-navigation",
+      "capability": "SV-NAVIGATION",
+      "endpoint": "i2c0",
+      "parameters": [],
+      "attributes": {
+        "protocol": "I2C",
+        "data_fields": [
+          "position"
+        ]
+      },
+      "metrics": [
+        {
+          "name": "update_rate",
+          "minimum": 1,
+          "maximum": 2,
+          "unit": "Hz",
+          "mode": "configurable",
+          "conditions": "",
+          "source_ids": []
+        },
+        {
+          "name": "data_age",
+          "minimum": 0,
+          "maximum": 500,
+          "unit": "ms",
+          "mode": "guaranteed",
+          "conditions": "",
+          "source_ids": []
+        }
+      ],
+      "evidence_status": "illustrative",
+      "source_ids": [],
+      "conditions": ""
+    },
+    {
+      "id": "uart-port",
+      "capability": "PI-UART",
+      "endpoint": "uart0",
+      "parameters": [],
+      "attributes": {
+        "protocol": "UART"
+      },
+      "metrics": [
+        {
+          "name": "bit_rate",
+          "minimum": 38400,
+          "maximum": 38400,
+          "unit": "bit/s",
+          "mode": "guaranteed",
+          "conditions": "",
+          "source_ids": []
+        }
+      ],
+      "evidence_status": "illustrative",
+      "source_ids": [],
+      "conditions": ""
+    },
+    {
+      "id": "i2c-port",
+      "capability": "PI-I2C",
+      "endpoint": "i2c0",
+      "parameters": [],
+      "attributes": {
+        "protocol": "I2C"
+      },
+      "metrics": [
+        {
+          "name": "bus_rate",
+          "minimum": 100000,
+          "maximum": 100000,
+          "unit": "bit/s",
+          "mode": "guaranteed",
+          "conditions": "",
+          "source_ids": []
+        }
+      ],
+      "evidence_status": "illustrative",
+      "source_ids": [],
+      "conditions": ""
+    }
+  ],
+  "requests": [],
+  "operating_profiles": [
+    {
+      "id": "uart-mode",
+      "label": "Uart Mode",
+      "offer_ids": [
+        "uart-navigation",
+        "uart-port"
+      ],
+      "request_ids": [],
+      "conditions": "",
+      "source_ids": [],
+      "evidence_status": "illustrative"
+    },
+    {
+      "id": "i2c-mode",
+      "label": "I2C Mode",
+      "offer_ids": [
+        "i2c-navigation",
+        "i2c-port"
+      ],
+      "request_ids": [],
+      "conditions": "",
+      "source_ids": [],
+      "evidence_status": "illustrative"
+    },
+    {
+      "id": "diagnostics",
+      "label": "Diagnostics",
+      "offer_ids": [],
+      "request_ids": [],
+      "conditions": "",
+      "source_ids": [],
+      "evidence_status": "illustrative"
+    }
+  ],
+  "constraints": {
+    "exclusive_sets": [
+      {
+        "id": "one-navigation-transport",
+        "profile_ids": [
+          "uart-mode",
+          "i2c-mode"
+        ],
+        "max_selected": 1
+      }
+    ],
+    "shared_resources": [
+      {
+        "id": "processor-bandwidth",
+        "profile_ids": [
+          "uart-mode",
+          "i2c-mode",
+          "diagnostics"
+        ],
+        "capacity": 100,
+        "usage": {
+          "uart-mode": 70,
+          "i2c-mode": 40,
+          "diagnostics": 40
+        },
+        "unit": "percent"
+      }
+    ]
+  }
+}
