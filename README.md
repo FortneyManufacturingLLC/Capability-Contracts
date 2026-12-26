@@ -6,6 +6,8 @@ Board Index and Equipment Index consume pinned snapshots. Their catalogs own har
 
 ## Contract model
 
+`SP-UNRESOLVED` preserves a physical contact whose usable function depends on unresolved documentation, reserved functions or unverified firmware. Its binding records the source labels and open questions. A supported active function requires its own sourced capability binding and complete operating profile.
+
 A version 1 contract contains `offers`, `requests`, `operating_profiles` and `constraints`. Each claim supplies a unique `id`, exact registry `capability`, local `endpoint`, legacy `parameters`, `attributes`, explicit `metrics`, `evidence_status`, `source_ids` and `conditions`.
 
 An operating profile supplies `id`, `label`, `offer_ids`, `request_ids`, `conditions`, `source_ids` and `evidence_status`. Its references describe the complete active interface. The matcher resolves claims exclusively from the selected profiles. Applications select a concrete UART or I2C configuration before matching a navigation request.
