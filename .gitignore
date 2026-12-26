@@ -1,0 +1,4 @@
+.engineering-standards/
+__pycache__/
+*.pyc
+.venv/
