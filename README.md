@@ -1,4 +1,4 @@
-# Capability Contracts
+# AgOpenNexus Capability Contracts
 
 Capability Contracts owns the shared AgOpenNexus capability registry, contract format and conservative profile matcher. Version 0.1.0 runs on Python 3.11+ using the standard library.
 
@@ -76,3 +76,7 @@ The initial registry was extracted from AgOpenNexus Board Index commit `cd1cdb84
 JSON Schema files use draft 2020-12 and allow additive fields. Runtime checks add cross-reference, finite-number, evidence and semantic constraints. Standard-library tests exercise the schema vocabulary used here and validate the examples through the runtime. CI runs those tests and CLI entry points. The schema identifiers provide stable names, with local schema files included in every distribution.
 
 The repository retains the extracted source's license and notices in `LICENSE` and `LICENSES`.
+
+---
+
+<sub>Supported by FortneyMFG</sub>
