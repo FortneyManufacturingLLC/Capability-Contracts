@@ -4,6 +4,7 @@
 import argparse
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 
 __version__ = "0.1.0"
@@ -300,10 +301,18 @@ def _metric_match(offer, request):
     omin, omax = offer["minimum"], offer["maximum"]
     if (lower is not None and omin is None) or (upper is not None and omax is None):
         return "unknown", "required offered bound is unknown"
-    rlo = -math.inf if lower is None else lower * rfactor
-    rhi = math.inf if upper is None else upper * rfactor
-    olo = -math.inf if omin is None else omin * ofactor
-    ohi = math.inf if omax is None else omax * ofactor
+
+    def scale(value, factor):
+        # Keep the existing pi-based angular conversion. Decimal unit factors
+        # need exact products so inclusive bounds such as 9 ms and .009 s meet.
+        if odim == "angle":
+            return value * factor
+        return Fraction(str(value)) * Fraction(str(factor))
+
+    rlo = -math.inf if lower is None else scale(lower, rfactor)
+    rhi = math.inf if upper is None else scale(upper, rfactor)
+    olo = -math.inf if omin is None else scale(omin, ofactor)
+    ohi = math.inf if omax is None else scale(omax, ofactor)
     if olo >= rlo and ohi <= rhi:
         return "satisfied", "offered interval meets requested interval"
     if offer["mode"] == "configurable" and max(olo, rlo) <= min(ohi, rhi):
