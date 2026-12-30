@@ -180,6 +180,29 @@ class ContractsTests(unittest.TestCase):
         self.assertEqual(cc._metric_match(metric(0, 80, "ms"), metric(None, .1, "s"))[0], "satisfied")
         self.assertEqual(cc._metric_match(metric(0, 80, "Hz"), metric(None, .1, "s"))[0], "incompatible")
 
+    def test_decimal_metric_boundaries(self):
+        def metric(unit, lo, hi, mode="guaranteed"):
+            return dict(unit=unit, minimum=lo, maximum=hi, mode=mode)
+
+        for unit, value, base, converted in [
+            ("ms", 9, "s", .009),
+            ("mV", -9, "V", -.009),
+            ("us", 9, "ms", .009),
+            ("kHz", 1.001, "Hz", 1001),
+            ("deg", 180, "rad", 3.141592653589793),
+        ]:
+            a = metric(unit, value, value)
+            b = metric(base, converted, converted)
+            with self.subTest(unit=unit, base=base):
+                self.assertEqual(cc._metric_match(a, b)[0], "satisfied")
+                self.assertEqual(cc._metric_match(b, a)[0], "satisfied")
+
+        point = metric("ms", 9, 9)
+        for upper, expected in [(.009, "satisfied"), (.008999999999999998, "incompatible")]:
+            self.assertEqual(cc._metric_match(point, metric("s", None, upper))[0], expected)
+        adjustable = metric("ms", 9, 10, "configurable")
+        self.assertEqual(cc._metric_match(adjustable, metric("s", 0, .009))[0], "requires-configuration")
+
     def test_invalid_metrics_references_and_evidence(self):
         for bound in (-1, float("nan"), float("inf"), True):
             invalid = copy.deepcopy(self.provider)
